@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Golden Arrow — Cosmic Archers rocketry team</title>
-<meta name="description" content="Golden Arrow is the hand-painted rocket flown by Cosmic Archers, a student team in the Indian National Aerospace & CanSat Challenge (INACC). Watch the launch.">
+<meta name="description" content="Golden Arrow is the hand-painted rocket of Cosmic Archers, a student team competing in INACC, the Indian National Aerospace & CANSAT Challenge. Watch the launch.">
 <meta name="theme-color" content="#16113A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Golden Arrow — Cosmic Archers">
-<meta property="og:description" content="We built a rocket, painted it by hand, and sent it up. Watch Golden Arrow fly.">
+<meta property="og:description" content="Cosmic Archers, competing in INACC (Indian National Aerospace & CANSAT Challenge). Watch Golden Arrow fly.">
 <meta property="og:image" content="assets/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
@@ -71,6 +71,7 @@ h2{font:400 var(--step-3)/.92 var(--display);margin:0 0 .35em;letter-spacing:.00
 .hero-copy{position:relative;z-index:3;padding:8rem 0 4rem clamp(1.25rem,6vw,6rem);max-width:40rem}
 .hero-copy .intro{font:800 clamp(2rem,1.4rem + 2.6vw,3.4rem)/1.05 var(--body);margin:0 0 1.4rem;letter-spacing:-.015em;color:var(--cloud);max-width:16ch}
 .hero-copy p{color:var(--muted);max-width:42ch;margin:0 0 2rem}
+.hero-copy p strong{color:var(--cloud)}
 .btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--gold);color:#1a1400;font:700 1.05rem/1 var(--body);padding:1rem 1.5rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;
   box-shadow:0 0 0 0 rgba(255,200,61,.5);transition:transform .15s ease, box-shadow .3s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px -8px rgba(255,200,61,.65)}
@@ -192,6 +193,29 @@ footer{padding:4rem 0 3rem;border-top:1px solid rgba(146,119,255,.2)}
 .foot .brand img{width:64px;height:64px}
 .foot p{margin:0;color:var(--muted);max-width:46ch;font-size:1rem}
 
+/* ---------- competition ---------- */
+.comp{display:inline-flex;align-items:center;gap:.8rem;margin:0 0 1.6rem;padding:.55rem 1.1rem .55rem 1rem;border-radius:14px;text-decoration:none;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:var(--cloud);font:500 .95rem/1 var(--body)}
+.comp img{height:30px;width:auto}
+.comp:hover{border-color:var(--gold)}
+.inacc{position:relative;padding:clamp(4rem,8vw,7rem) 0;background:linear-gradient(180deg,#120E31 0%,#1C1650 100%);border-top:3px solid var(--gold)}
+.inacc-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.inacc-mark{display:block;padding:clamp(1.5rem,4vw,3rem);border-radius:28px;background:radial-gradient(120% 120% at 30% 20%,#2C2380,#17113F);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 30px 70px -30px rgba(0,0,0,.8)}
+.inacc-mark img{width:100%;height:auto}
+.inacc-kicker{font:700 1.05rem/1.2 var(--body);color:var(--gold);margin:0 0 .8rem}
+.inacc-copy h2{font-size:clamp(2.6rem,1.6rem + 3.6vw,5rem);margin-bottom:.5em}
+.inacc-copy p{color:var(--muted);max-width:54ch;margin:0 0 1rem}
+.inacc-copy p + p{color:var(--cloud);font-weight:700}
+.btn-ghost{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold);margin-top:.6rem}
+.btn-ghost:hover{background:var(--gold);color:#1a1400}
+.foot-inacc{height:34px;width:auto;opacity:.9}
+.legal{color:var(--muted);font-size:.85rem;margin-top:2rem;opacity:.8;max-width:none}
+@media (max-width:900px){
+  .inacc-grid{grid-template-columns:1fr}
+  .comp img{height:26px}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   .bar nav{display:none}
@@ -229,6 +253,7 @@ footer{padding:4rem 0 3rem;border-top:1px solid rgba(146,119,255,.2)}
 <header class="bar">
   <a class="brand" href="#top"><img src="assets/img/logo.svg" alt="" width="44" height="44">Cosmic Archers</a>
   <nav aria-label="Sections">
+    <a href="#inacc">INACC</a>
     <a href="#launch">Launch</a>
     <a href="#rocket">The rocket</a>
     <a href="#flight">Flight</a>
@@ -240,8 +265,9 @@ footer{padding:4rem 0 3rem;border-top:1px solid rgba(146,119,255,.2)}
   <section class="hero" aria-labelledby="title">
     <canvas id="stars" aria-hidden="true"></canvas>
     <div class="hero-copy">
+      <a class="comp" href="#inacc"><span>Competing in</span><img src="assets/img/inacc-logo.webp" width="1400" height="446" alt="INACC"></a>
       <p class="intro">We built a rocket, painted it by hand, and sent it up.</p>
-      <p>Golden Arrow is the rocket flown by Cosmic Archers, a student team in the Indian National Aerospace &amp; CanSat Challenge (INACC). Black airframe, a gold arrow painted nose to tail, and a parachute to bring it home.</p>
+      <p>Golden Arrow is the rocket of Cosmic Archers, a student team competing in <strong>INACC, the Indian National Aerospace &amp; CANSAT Challenge</strong>. Black airframe, a gold arrow painted nose to tail, and a parachute to bring it home.</p>
       <a class="btn" href="#launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Watch the launch</a>
     </div>
     <div class="hero-rocket">
@@ -253,6 +279,19 @@ footer{padding:4rem 0 3rem;border-top:1px solid rgba(146,119,255,.2)}
       <img class="rocket" src="assets/img/golden-arrow.webp" width="273" height="1800" alt="Golden Arrow: a tall black rocket with a hand-painted gold arrow, purple fletching and the words Cosmic Archers in green along its body">
       <span class="note n1" aria-hidden="true"><svg viewBox="0 0 70 50"><path d="M68 4 C 40 6, 20 20, 6 44 M6 44 l2 -14 M6 44 l12 -6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>every bit hand-painted</span>
       <span class="note n2" aria-hidden="true">flown at INACC<svg viewBox="0 0 74 46"><path d="M2 40 C 30 40, 52 30, 70 6 M70 6 l-12 3 M70 6 l-1 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+    </div>
+  </section>
+
+  <section class="inacc" id="inacc" aria-labelledby="inacc-h">
+    <div class="wrap inacc-grid">
+      <a class="inacc-mark" href="https://inacc.in" rel="noopener"><img src="assets/img/inacc-logo.webp" width="1400" height="446" alt="INACC, Indian National Aerospace and CANSAT Challenge"></a>
+      <div class="inacc-copy">
+        <p class="inacc-kicker">The competition we're in</p>
+        <h2 id="inacc-h">Indian National Aerospace &amp; CANSAT Challenge</h2>
+        <p>Cosmic Archers is competing in INACC, a national competition and five-day workshop for students who qualify through the INACC Olympiad. Teams build and launch model rockets and can-sized satellites (CANSATs), mentored by ISRO scientists and aerospace experts.</p>
+        <p>Golden Arrow is our rocket for INACC.</p>
+        <a class="btn btn-ghost" href="https://inacc.in" rel="noopener">Visit inacc.in</a>
+      </div>
     </div>
   </section>
 
@@ -310,7 +349,7 @@ footer{padding:4rem 0 3rem;border-top:1px solid rgba(146,119,255,.2)}
         <div><dt>Airframe</dt><dd>Matte black body tube and nose cone, painted and lettered by the team.</dd></div>
         <div><dt>Livery</dt><dd>A golden arrow from the nose to the fins, with purple fletching near the tail.</dd></div>
         <div><dt>Recovery</dt><dd>A parachute that opens after the climb and lowers the rocket back down.</dd></div>
-        <div><dt>Flown at</dt><dd>The Indian National Aerospace &amp; CanSat Challenge (INACC).</dd></div>
+        <div><dt>Competition</dt><dd>INACC, the Indian National Aerospace &amp; CANSAT Challenge.</dd></div>
       </dl>
     </div>
   </section>
@@ -363,8 +402,10 @@ footer{padding:4rem 0 3rem;border-top:1px solid rgba(146,119,255,.2)}
 <footer>
   <div class="wrap foot">
     <a class="brand" href="#top"><img src="assets/img/logo.svg" alt="" width="64" height="64">Cosmic Archers</a>
-    <p>Student rocketry team flying Golden Arrow in the <a href="https://inacc.in" rel="noopener">Indian National Aerospace &amp; CanSat Challenge</a>.</p>
+    <p>Student rocketry team flying Golden Arrow in INACC, the <a href="https://inacc.in" rel="noopener">Indian National Aerospace &amp; CANSAT Challenge</a>.</p>
+    <img class="foot-inacc" src="assets/img/inacc-logo.webp" width="1400" height="446" alt="INACC" loading="lazy">
   </div>
+  <p class="wrap legal">Cosmic Archers is a participating team. The INACC name and logo belong to the Indian National Aerospace &amp; CANSAT Challenge and are shown here to identify the competition.</p>
 </footer>
 
 <script>

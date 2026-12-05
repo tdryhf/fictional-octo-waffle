@@ -6,7 +6,8 @@ It's a single static page (`index.html`) with no build step, so it can be hosted
 
 ## What's on the page
 
-- **Hero:** the hand-painted rocket with its name running up beside it.
+- **Hero:** the hand-painted rocket with its name running up beside it, and a "Competing in INACC" badge.
+- **INACC:** the competition we are in, the Indian National Aerospace & CANSAT Challenge, with its logo.
 - **Watch it fly:** the launch video. Press and hold the button to run a 3-2-1 countdown, then jump between flight phases (pad, ignition, climb, parachute, descent).
 - **Meet Golden Arrow:** a labelled side view of the rocket.
 - **From pad to parachute:** five frames from the flight, timed from ignition.
