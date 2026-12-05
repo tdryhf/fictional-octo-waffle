@@ -11,7 +11,6 @@
 <meta property="og:description" content="Cosmic Archers, competing in INACC (Indian National Aerospace & CANSAT Challenge). Watch Golden Arrow fly.">
 <meta property="og:image" content="assets/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
@@ -59,7 +58,7 @@ h2{font:400 var(--step-3)/.92 var(--display);margin:0 0 .35em;letter-spacing:.00
 /* ---------- top bar ---------- */
 .bar{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:1.1rem clamp(1rem,3vw,2.5rem)}
 .brand{display:flex;align-items:center;gap:.7rem;color:var(--cloud);text-decoration:none;font-weight:800;font-size:1.1rem;letter-spacing:.01em}
-.brand img{width:44px;height:44px}
+.brand img{width:52px;height:52px;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.15),0 0 18px -2px rgba(177,76,255,.7)}
 .bar nav{display:flex;gap:clamp(.8rem,2.2vw,2rem)}
 .bar nav a{color:var(--cloud);text-decoration:none;font-weight:500;font-size:1rem;opacity:.85}
 .bar nav a:hover{opacity:1;color:var(--gold)}
@@ -190,11 +189,13 @@ h2{font:400 var(--step-3)/.92 var(--display);margin:0 0 .35em;letter-spacing:.00
 /* ---------- footer ---------- */
 footer{padding:4rem 0 3rem;border-top:1px solid rgba(146,119,255,.2)}
 .foot{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
-.foot .brand img{width:64px;height:64px}
+.foot .brand img{width:88px;height:88px;border-radius:18px}
 .foot p{margin:0;color:var(--muted);max-width:46ch;font-size:1rem}
 
 /* ---------- competition ---------- */
-.comp{display:inline-flex;align-items:center;gap:.8rem;margin:0 0 1.6rem;padding:.55rem 1.1rem .55rem 1rem;border-radius:14px;text-decoration:none;
+.badges{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;margin:0 0 1.8rem}
+.team-mark{width:112px;height:112px;border-radius:24px;box-shadow:0 0 0 1px rgba(255,255,255,.15),0 0 40px -6px rgba(177,76,255,.8)}
+.comp{display:inline-flex;align-items:center;gap:.8rem;margin:0;padding:.55rem 1.1rem .55rem 1rem;border-radius:14px;text-decoration:none;
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:var(--cloud);font:500 .95rem/1 var(--body)}
 .comp img{height:30px;width:auto}
 .comp:hover{border-color:var(--gold)}
@@ -214,6 +215,7 @@ footer{padding:4rem 0 3rem;border-top:1px solid rgba(146,119,255,.2)}
 @media (max-width:900px){
   .inacc-grid{grid-template-columns:1fr}
   .comp img{height:26px}
+  .team-mark{width:88px;height:88px;border-radius:20px}
 }
 
 /* ---------- responsive ---------- */
@@ -251,7 +253,7 @@ footer{padding:4rem 0 3rem;border-top:1px solid rgba(146,119,255,.2)}
 <a class="skip" href="#launch">Skip to the launch video</a>
 
 <header class="bar">
-  <a class="brand" href="#top"><img src="assets/img/logo.svg" alt="" width="44" height="44">Cosmic Archers</a>
+  <a class="brand" href="#top"><img src="assets/img/team-logo.webp" alt="" width="52" height="52">Cosmic Archers</a>
   <nav aria-label="Sections">
     <a href="#inacc">INACC</a>
     <a href="#launch">Launch</a>
@@ -265,7 +267,10 @@ footer{padding:4rem 0 3rem;border-top:1px solid rgba(146,119,255,.2)}
   <section class="hero" aria-labelledby="title">
     <canvas id="stars" aria-hidden="true"></canvas>
     <div class="hero-copy">
-      <a class="comp" href="#inacc"><span>Competing in</span><img src="assets/img/inacc-logo.webp" width="1400" height="446" alt="INACC"></a>
+      <div class="badges">
+        <img class="team-mark" src="assets/img/team-logo.webp" width="640" height="640" alt="Cosmic Archers team logo: an archer drawing a glowing bow in front of the moon">
+        <a class="comp" href="#inacc"><span>Competing in</span><img src="assets/img/inacc-logo.webp" width="1400" height="446" alt="INACC"></a>
+      </div>
       <p class="intro">We built a rocket, painted it by hand, and sent it up.</p>
       <p>Golden Arrow is the rocket of Cosmic Archers, a student team competing in <strong>INACC, the Indian National Aerospace &amp; CANSAT Challenge</strong>. Black airframe, a gold arrow painted nose to tail, and a parachute to bring it home.</p>
       <a class="btn" href="#launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Watch the launch</a>
@@ -401,7 +406,7 @@ footer{padding:4rem 0 3rem;border-top:1px solid rgba(146,119,255,.2)}
 
 <footer>
   <div class="wrap foot">
-    <a class="brand" href="#top"><img src="assets/img/logo.svg" alt="" width="64" height="64">Cosmic Archers</a>
+    <a class="brand" href="#top"><img src="assets/img/team-logo.webp" alt="" width="88" height="88" loading="lazy">Cosmic Archers</a>
     <p>Student rocketry team flying Golden Arrow in INACC, the <a href="https://inacc.in" rel="noopener">Indian National Aerospace &amp; CANSAT Challenge</a>.</p>
     <img class="foot-inacc" src="assets/img/inacc-logo.webp" width="1400" height="446" alt="INACC" loading="lazy">
   </div>

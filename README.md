@@ -22,7 +22,7 @@ The site will then be live at `https://tdryhf.github.io/fictional-octo-waffle/`.
 
 ```
 index.html                 the whole site (HTML, CSS, JS)
-assets/img/                rocket cut-outs, logo, flight stills, share image
+assets/img/                team logo, INACC logo, rocket cut-outs, flight stills, share image
 assets/video/              launch video + the three reels
 assets/fonts/              Anton, Bricolage Grotesque, Permanent Marker (SIL Open Font License)
 ```
