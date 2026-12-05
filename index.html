@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Arrow — Cosmic Archers rocketry team</title>
+<meta name="description" content="Golden Arrow is the hand-painted rocket flown by Cosmic Archers, a student team in the Indian National Aerospace & CanSat Challenge (INACC). Watch the launch.">
+<meta name="theme-color" content="#16113A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Golden Arrow — Cosmic Archers">
+<meta property="og:description" content="We built a rocket, painted it by hand, and sent it up. Watch Golden Arrow fly.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/golden-arrow.webp" as="image">
+<style>
+@font-face{font-family:"Anton";src:url(assets/fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Marker";src:url(assets/fonts/permanent-marker.woff2) format("woff2");font-display:swap}
+
+:root{
+  --night:#16113A;      /* deep space indigo */
+  --deep:#0F0B2A;       /* band behind the launch console */
+  --panel:#211A55;
+  --gold:#FFC83D;       /* the arrow paint */
+  --gold-hi:#FFE7A3;
+  --gold-lo:#E09A00;
+  --violet:#9277FF;     /* fletching */
+  --marker:#47E0B0;     /* marker lettering on the airframe */
+  --cloud:#ECEAFF;      /* text */
+  --muted:#ABA6D6;
+  --display:"Anton", Impact, "Arial Narrow", sans-serif;
+  --body:"Bricolage", ui-sans-serif, system-ui, sans-serif;
+  --hand:"Marker", "Comic Sans MS", cursive;
+  --step-0:clamp(1.05rem, .98rem + .3vw, 1.2rem);
+  --step-1:clamp(1.3rem, 1.15rem + .7vw, 1.65rem);
+  --step-3:clamp(3rem, 2rem + 5vw, 6.5rem);
+  --wrap:min(1180px, calc(100vw - 2.5rem));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--cloud);font:400 var(--step-0)/1.6 var(--body);overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:6px}
+.wrap{width:var(--wrap);margin-inline:auto}
+h2{font:400 var(--step-3)/.92 var(--display);margin:0 0 .35em;letter-spacing:.005em;color:var(--cloud)}
+.lede{max-width:52ch;color:var(--muted);margin:0 0 2.5rem;font-size:var(--step-1);line-height:1.45}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:1rem;top:1rem;z-index:99;background:var(--gold);color:var(--night);padding:.5rem 1rem;border-radius:8px}
+
+/* ---------- top bar ---------- */
+.bar{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:1.1rem clamp(1rem,3vw,2.5rem)}
+.brand{display:flex;align-items:center;gap:.7rem;color:var(--cloud);text-decoration:none;font-weight:800;font-size:1.1rem;letter-spacing:.01em}
+.brand img{width:44px;height:44px}
+.bar nav{display:flex;gap:clamp(.8rem,2.2vw,2rem)}
+.bar nav a{color:var(--cloud);text-decoration:none;font-weight:500;font-size:1rem;opacity:.85}
+.bar nav a:hover{opacity:1;color:var(--gold)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;overflow:hidden;
+  background:radial-gradient(120% 80% at 70% 20%, #2A1F6E 0%, var(--night) 55%, #120E31 100%)}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{position:relative;z-index:3;padding:8rem 0 4rem clamp(1.25rem,6vw,6rem);max-width:40rem}
+.hero-copy .intro{font:800 clamp(2rem,1.4rem + 2.6vw,3.4rem)/1.05 var(--body);margin:0 0 1.4rem;letter-spacing:-.015em;color:var(--cloud);max-width:16ch}
+.hero-copy p{color:var(--muted);max-width:42ch;margin:0 0 2rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--gold);color:#1a1400;font:700 1.05rem/1 var(--body);padding:1rem 1.5rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;
+  box-shadow:0 0 0 0 rgba(255,200,61,.5);transition:transform .15s ease, box-shadow .3s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px -8px rgba(255,200,61,.65)}
+.btn svg{width:1.1em;height:1.1em}
+
+.hero-rocket{position:relative;height:100svh;min-height:640px;display:flex;justify-content:center;align-items:center;z-index:2}
+.hero-rocket h1{position:absolute;margin:0;left:calc(50% - .72em);top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;
+  font:400 min(10.5vw,14.5svh)/.8 var(--display);letter-spacing:.02em;text-transform:uppercase;
+  background:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold) 45%,var(--gold-lo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(255,200,61,.28));z-index:1}
+.hero-rocket .rocket{position:relative;z-index:2;height:min(88svh,980px);width:auto;transform:rotate(4deg);
+  filter:drop-shadow(0 0 22px rgba(255,200,61,.35)) drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.streak{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,200,61,.8))}
+.streak path{stroke-dasharray:1;stroke-dashoffset:1}
+.note{position:absolute;z-index:3;font:400 clamp(1.05rem,.9rem + .6vw,1.45rem)/1.15 var(--hand);color:var(--marker);transform:rotate(-6deg);max-width:9ch}
+.note svg{position:absolute;overflow:visible}
+.note.n1{right:6%;top:30%}
+.note.n1 svg{left:-70px;top:30px;width:70px;height:50px}
+.note.n2{left:4%;bottom:16%;color:var(--gold-hi);transform:rotate(5deg)}
+.note.n2 svg{right:-74px;top:-20px;width:74px;height:46px}
+
+/* page-load moment: the arrow streak draws upward, the rocket settles in */
+.js .hero-rocket .rocket{opacity:0;transform:translateY(80px) rotate(4deg)}
+.js .hero-rocket h1, .js .note{opacity:0}
+.loaded .hero-rocket .rocket{opacity:1;transform:rotate(4deg);transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .25s, opacity .8s ease .25s}
+.loaded .hero-rocket h1{opacity:1;transition:opacity 1.2s ease .9s}
+.loaded .note{opacity:1;transition:opacity .6s ease 1.7s}
+.loaded .streak path{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1) .1s}
+
+/* ---------- launch console ---------- */
+.launch{background:var(--deep);padding:clamp(4rem,9vw,8rem) 0;position:relative}
+.launch::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 46px,rgba(146,119,255,.06) 46px 47px);pointer-events:none}
+.console{position:relative;display:grid;grid-template-columns:1fr minmax(280px,400px) 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.phases-wrap{position:relative;justify-self:end;width:min(100%,290px)}
+.phases{list-style:none;margin:0;padding:0 0 0 1.6rem;position:relative}
+.phases::before{content:"";position:absolute;left:5px;top:.9rem;bottom:.9rem;width:2px;background:rgba(171,166,214,.25);border-radius:2px}
+.phases-wrap .fill{position:absolute;z-index:1;left:5px;top:.9rem;width:2px;height:0;background:var(--gold);border-radius:2px;box-shadow:0 0 12px var(--gold)}
+.phases li{position:relative}
+.phases button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;width:100%;padding:.55rem .2rem;color:var(--muted);font:500 1.05rem/1.3 var(--body);border-radius:6px}
+.phases button::before{content:"";position:absolute;left:-1.6rem;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--deep);border:2px solid rgba(171,166,214,.5);transition:all .2s}
+.phases button span:last-child{font-variant-numeric:tabular-nums;opacity:.7}
+.phases button:hover{color:var(--cloud)}
+.phases button:focus-visible{outline-offset:2px}
+.phases li.done button::before{background:var(--gold);border-color:var(--gold)}
+.phases li.now button{color:var(--gold-hi);font-weight:700}
+.phases li.now button::before{background:var(--gold);border-color:var(--gold-hi);box-shadow:0 0 0 5px rgba(255,200,61,.25)}
+
+.screen{position:relative;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 0 0 10px #1c1647, 0 0 0 11px rgba(146,119,255,.35), 0 40px 90px -20px rgba(0,0,0,.8), 0 0 120px -30px rgba(255,200,61,.45)}
+.screen video{width:100%;height:100%;object-fit:cover}
+.gate{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:1.2rem;text-align:center;
+  background:linear-gradient(180deg,rgba(15,11,42,.15) 0%,rgba(15,11,42,.55) 55%,rgba(15,11,42,.85) 100%);transition:opacity .5s ease}
+.gate.gone{opacity:0;pointer-events:none}
+.hold{position:relative;width:168px;height:168px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 50% 40%, #2b2270, #17113f);
+  color:var(--cloud);display:grid;place-items:center;touch-action:none;-webkit-user-select:none;user-select:none;
+  box-shadow:inset 0 0 0 2px rgba(255,200,61,.5), 0 0 40px -6px rgba(255,200,61,.6)}
+.hold svg{position:absolute;inset:-8px;width:184px;height:184px;transform:rotate(-90deg)}
+.hold circle{fill:none;stroke-width:6}
+.hold .track{stroke:rgba(255,255,255,.12)}
+.hold .ring{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:540;stroke-dashoffset:540;filter:drop-shadow(0 0 6px var(--gold))}
+.hold .count{font:400 4.2rem/1 var(--display);color:var(--gold)}
+.hold .label{font:700 .95rem/1.15 var(--body);max-width:7.5em}
+.hold.arming .label{display:none}
+.hold:not(.arming) .count{display:none}
+.gate .hint{font:500 .95rem/1.3 var(--body);color:var(--cloud);opacity:.85;margin:0;max-width:22ch}
+.gate .plain{all:unset;cursor:pointer;font:500 .9rem/1 var(--body);color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.gate .plain:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+.readout{justify-self:start}
+.readout .clock{font:400 clamp(3.6rem,2.4rem + 4vw,6rem)/1 var(--display);font-variant-numeric:tabular-nums;color:var(--gold);min-width:5.2ch;display:block}
+.readout .phase{font:800 var(--step-1)/1.2 var(--body);margin:.4rem 0 .6rem;display:block}
+.readout p{color:var(--muted);margin:0;max-width:28ch;font-size:1rem}
+.readout .clock small{font-size:.45em;color:var(--muted);margin-right:.1em}
+
+/* ---------- rocket anatomy ---------- */
+.anatomy{padding:clamp(4.5rem,10vw,9rem) 0 clamp(3rem,6vw,5rem)}
+.specimen{margin:3rem 0 0;position:relative;overflow-x:auto;overflow-y:visible;padding:5.5rem 0 6.5rem;scrollbar-color:var(--violet) transparent}
+.specimen-inner{position:relative;width:max(100%,980px);margin-inline:auto}
+.specimen img{width:100%;height:auto;filter:drop-shadow(0 0 20px rgba(255,200,61,.3))}
+.tag{position:absolute;font:400 clamp(1rem,.85rem + .5vw,1.35rem)/1.1 var(--hand);color:var(--cloud);white-space:nowrap}
+.tag::before{content:"";position:absolute;left:50%;width:2px;background:currentColor;opacity:.6}
+.tag.up{bottom:calc(100% + 1.2rem);transform:translateX(-50%) rotate(-3deg)}
+.tag.up::before{top:100%;height:1.1rem}
+.tag.down{top:calc(100% + 1.2rem);transform:translateX(-50%) rotate(2deg)}
+.tag.down::before{bottom:100%;height:1.1rem}
+.tag.gold{color:var(--gold-hi)} .tag.green{color:var(--marker)} .tag.vio{color:#BBA9FF}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem 3rem;margin:1rem 0 0;padding:0}
+.facts div{border-top:2px solid rgba(146,119,255,.35);padding-top:1rem}
+.facts dt{font:800 1.15rem/1.2 var(--body);color:var(--cloud);margin-bottom:.35rem}
+.facts dd{margin:0;color:var(--muted)}
+.swipe{display:none;color:var(--muted);font-size:.9rem;margin-top:-4.5rem}
+
+/* ---------- flight sequence ---------- */
+.flight{padding:clamp(4rem,9vw,8rem) 0;background:linear-gradient(180deg,var(--night),#1B1548)}
+.strip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.6rem,1.4vw,1.2rem);counter-reset:none}
+.strip li{position:relative}
+.strip li:nth-child(even){margin-top:3.5rem}
+.strip img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.strip .t{display:block;font:400 2rem/1 var(--display);color:var(--gold);margin:.9rem 0 .3rem;font-variant-numeric:tabular-nums}
+.strip p{margin:0;color:var(--muted);font-size:1rem;line-height:1.4}
+
+/* ---------- reels ---------- */
+.reels{padding:clamp(4rem,9vw,8rem) 0}
+.reel-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.5rem);align-items:start}
+.reel{margin:0}
+.reel button{all:unset;cursor:pointer;display:block;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/16;background:#000;width:100%;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -25px rgba(0,0,0,.8)}
+.reel button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel .play{position:absolute;inset:auto 1rem 1rem auto;width:58px;height:58px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transition:transform .2s, opacity .2s}
+.reel .play svg{width:22px;height:22px;margin-left:3px}
+.reel.playing .play{opacity:0;transform:scale(.6)}
+.reel figcaption{margin-top:.9rem;font-weight:700}
+.reel figcaption span{display:block;color:var(--muted);font-weight:400;font-size:.95rem}
+
+/* ---------- footer ---------- */
+footer{padding:4rem 0 3rem;border-top:1px solid rgba(146,119,255,.2)}
+.foot{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
+.foot .brand img{width:64px;height:64px}
+.foot p{margin:0;color:var(--muted);max-width:46ch;font-size:1rem}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .bar nav{display:none}
+  .hero{grid-template-columns:1fr;grid-template-rows:auto auto}
+  .hero-rocket{order:-1;height:78svh;min-height:520px;margin-top:3.5rem}
+  .hero-rocket .rocket{height:70svh}
+  .hero-rocket h1{font-size:min(19vw,11svh)}
+  .hero-copy{padding:1rem 1.25rem 4rem}
+  .note.n1{right:3%;top:22%} .note.n2{display:none}
+  .console{grid-template-columns:1fr;justify-items:center}
+  .readout{justify-self:center;text-align:center;order:-1}
+  .readout p{margin-inline:auto}
+  .screen{width:min(100%,400px)}
+  .phases-wrap{justify-self:center;width:min(100%,400px);order:1}
+  .strip{grid-template-columns:repeat(5,minmax(62vw,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}
+  .strip li{scroll-snap-align:center}
+  .strip li:nth-child(even){margin-top:0}
+  .reel-row{grid-template-columns:repeat(3,minmax(70vw,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}
+  .reel{scroll-snap-align:center}
+  .swipe{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .hero-rocket .rocket,.js .hero-rocket h1,.js .note{opacity:1;transform:rotate(4deg)}
+  .js .hero-rocket h1{transform:translate(-50%,-50%) rotate(-90deg)}
+  .js .note{transform:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#launch">Skip to the launch video</a>
+
+<header class="bar">
+  <a class="brand" href="#top"><img src="assets/img/logo.svg" alt="" width="44" height="44">Cosmic Archers</a>
+  <nav aria-label="Sections">
+    <a href="#launch">Launch</a>
+    <a href="#rocket">The rocket</a>
+    <a href="#flight">Flight</a>
+    <a href="#films">Films</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="title">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <p class="intro">We built a rocket, painted it by hand, and sent it up.</p>
+      <p>Golden Arrow is the rocket flown by Cosmic Archers, a student team in the Indian National Aerospace &amp; CanSat Challenge (INACC). Black airframe, a gold arrow painted nose to tail, and a parachute to bring it home.</p>
+      <a class="btn" href="#launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Watch the launch</a>
+    </div>
+    <div class="hero-rocket">
+      <svg class="streak" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="sg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFC83D" stop-opacity="0"/><stop offset=".7" stop-color="#FFC83D" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A3" stop-opacity=".9"/></linearGradient></defs>
+        <path d="M22 104 C 32 72, 44 38, 62 -4" pathLength="1" fill="none" stroke="url(#sg)" vector-effect="non-scaling-stroke" style="stroke-width:5px;stroke-linecap:round"/>
+      </svg>
+      <h1 id="title">Golden Arrow</h1>
+      <img class="rocket" src="assets/img/golden-arrow.webp" width="273" height="1800" alt="Golden Arrow: a tall black rocket with a hand-painted gold arrow, purple fletching and the words Cosmic Archers in green along its body">
+      <span class="note n1" aria-hidden="true"><svg viewBox="0 0 70 50"><path d="M68 4 C 40 6, 20 20, 6 44 M6 44 l2 -14 M6 44 l12 -6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>every bit hand-painted</span>
+      <span class="note n2" aria-hidden="true">flown at INACC<svg viewBox="0 0 74 46"><path d="M2 40 C 30 40, 52 30, 70 6 M70 6 l-12 3 M70 6 l-1 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+    </div>
+  </section>
+
+  <section class="launch" id="launch" aria-labelledby="launch-h">
+    <div class="wrap">
+      <h2 id="launch-h">Watch it fly</h2>
+      <p class="lede">Forty-one seconds from the pad to the parachute. Press and hold the button to run the countdown yourself.</p>
+      <div class="console">
+        <div class="phases-wrap">
+          <span class="fill" id="fill" aria-hidden="true"></span>
+          <ol class="phases" id="phases" aria-label="Flight phases, jump to a moment"></ol>
+        </div>
+        <div class="screen">
+          <video id="film" preload="metadata" playsinline poster="assets/img/launch-poster.jpg" aria-label="Launch video of Golden Arrow">
+            <source src="assets/video/golden-arrow-launch.mp4" type="video/mp4">
+          </video>
+          <div class="gate" id="gate">
+            <button class="hold" id="hold" type="button" aria-describedby="hold-hint">
+              <svg viewBox="0 0 184 184" aria-hidden="true"><circle class="track" cx="92" cy="92" r="86"/><circle class="ring" id="ring" cx="92" cy="92" r="86"/></svg>
+              <span class="count" id="count" aria-hidden="true">3</span>
+              <span class="label">Hold to launch</span>
+            </button>
+            <p class="hint" id="hold-hint">Keep holding until the ring closes. Spacebar works too.</p>
+            <button class="plain" id="skip" type="button">Just play the video</button>
+          </div>
+        </div>
+        <div class="readout" aria-live="polite">
+          <span class="clock" id="clock"><small>T−</small>00:09</span>
+          <span class="phase" id="phase-name">On the pad</span>
+          <p id="phase-text">Golden Arrow sits on the launch rail with the other teams' rockets, waiting for the count.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="anatomy" id="rocket" aria-labelledby="rocket-h">
+    <div class="wrap">
+      <h2 id="rocket-h">Meet Golden Arrow</h2>
+      <p class="lede">A black airframe we turned into a canvas. The arrow runs the length of the body, so when it flies it looks like exactly what it's named after.</p>
+    </div>
+    <div class="specimen" tabindex="0" aria-label="Labelled side view of the rocket. Scrolls sideways on small screens.">
+      <div class="specimen-inner">
+        <img src="assets/img/golden-arrow-side.webp" width="1800" height="273" alt="Golden Arrow lying on its side, nose cone to the right, fins to the left" loading="lazy">
+        <span class="tag down vio" style="left:5%">fins</span>
+        <span class="tag up" style="left:35.5%">coupler</span>
+        <span class="tag down green" style="left:55%">our name, in marker</span>
+        <span class="tag up gold" style="left:70%">the golden arrow</span>
+        <span class="tag down gold" style="left:83%">Bharat</span>
+        <span class="tag up" style="left:95%">nose cone</span>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="swipe">Swipe along the rocket to see every label.</p>
+      <dl class="facts">
+        <div><dt>Airframe</dt><dd>Matte black body tube and nose cone, painted and lettered by the team.</dd></div>
+        <div><dt>Livery</dt><dd>A golden arrow from the nose to the fins, with purple fletching near the tail.</dd></div>
+        <div><dt>Recovery</dt><dd>A parachute that opens after the climb and lowers the rocket back down.</dd></div>
+        <div><dt>Flown at</dt><dd>The Indian National Aerospace &amp; CanSat Challenge (INACC).</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="flight" id="flight" aria-labelledby="flight-h">
+    <div class="wrap">
+      <h2 id="flight-h">From pad to parachute</h2>
+      <p class="lede">Five frames from the launch video, timed from ignition.</p>
+      <ol class="strip">
+        <li><img src="assets/img/flight-ignition.jpg" alt="Smoke bursting from the base of the launch rail" loading="lazy" width="600" height="1067"><span class="t">T+0.2s</span><p>Ignition. Smoke at the rail.</p></li>
+        <li><img src="assets/img/flight-clear.jpg" alt="The rocket climbing above the treetops with a white trail" loading="lazy" width="600" height="1067"><span class="t">T+1.5s</span><p>Clear of the trees.</p></li>
+        <li><img src="assets/img/flight-climb.jpg" alt="A white smoke trail curving up through blue sky" loading="lazy" width="600" height="1067"><span class="t">T+3.5s</span><p>Climbing on a smoke trail.</p></li>
+        <li><img src="assets/img/flight-chute.jpg" alt="A small dark parachute open against grey clouds" loading="lazy" width="600" height="1067"><span class="t">T+12s</span><p>Parachute out.</p></li>
+        <li><img src="assets/img/flight-descent.jpg" alt="The parachute drifting down under a cloudy sky" loading="lazy" width="600" height="1067"><span class="t">T+22s</span><p>Drifting home.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="reels" id="films" aria-labelledby="films-h">
+    <div class="wrap">
+      <h2 id="films-h">Launch films</h2>
+      <p class="lede">Three short cuts of the flight, made for Instagram Reels. Tap one to play it with sound.</p>
+      <div class="reel-row">
+        <figure class="reel">
+          <button type="button" aria-label="Play film: Liftoff">
+            <video preload="none" playsinline poster="assets/img/reel1-poster.jpg" src="assets/video/CosmicArchers-Reel1-Liftoff.mp4"></video>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#1a1400" d="M6 4v16l14-8z"/></svg></span>
+          </button>
+          <figcaption>Liftoff<span>Countdown, launch and recovery in 15 seconds.</span></figcaption>
+        </figure>
+        <figure class="reel">
+          <button type="button" aria-label="Play film: Meet Golden Arrow">
+            <video preload="none" playsinline poster="assets/img/reel2-poster.jpg" src="assets/video/CosmicArchers-Reel2-Meet-Golden-Arrow.mp4"></video>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#1a1400" d="M6 4v16l14-8z"/></svg></span>
+          </button>
+          <figcaption>Meet Golden Arrow<span>A scan down the rocket, nose to fins.</span></figcaption>
+        </figure>
+        <figure class="reel">
+          <button type="button" aria-label="Play film: Wait for the chute">
+            <video preload="none" playsinline poster="assets/img/reel3-poster.jpg" src="assets/video/CosmicArchers-Reel3-Wait-For-The-Chute.mp4"></video>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#1a1400" d="M6 4v16l14-8z"/></svg></span>
+          </button>
+          <figcaption>Wait for the chute<span>The longest few seconds of launch day.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><img src="assets/img/logo.svg" alt="" width="64" height="64">Cosmic Archers</a>
+    <p>Student rocketry team flying Golden Arrow in the <a href="https://inacc.in" rel="noopener">Indian National Aerospace &amp; CanSat Challenge</a>.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- page-load moment ---------- */
+  const start = () => requestAnimationFrame(() => document.documentElement.classList.add('loaded'));
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
+  setTimeout(start, 1800); // never leave the hero hidden
+
+  /* ---------- starfield ---------- */
+  const cv = document.getElementById('stars'), cx = cv.getContext('2d');
+  let stars = [], dpr = 1;
+  function size() {
+    dpr = Math.min(2, devicePixelRatio || 1);
+    const r = cv.getBoundingClientRect();
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    const n = Math.round(r.width * r.height / 2600);
+    stars = Array.from({length: n}, () => ({x: Math.random() * cv.width, y: Math.random() * cv.height,
+      r: (Math.random() ** 3 * 1.6 + .35) * dpr, a: Math.random() * .7 + .2, p: Math.random() * 6.28, s: Math.random() * .8 + .2}));
+  }
+  function draw(t) {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    for (const s of stars) {
+      const a = reduce ? s.a : s.a * (.65 + .35 * Math.sin(t / 900 * s.s + s.p));
+      cx.globalAlpha = a; cx.fillStyle = s.r > 1.5 * dpr ? '#FFE7A3' : '#ECEAFF';
+      cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fill();
+    }
+  }
+  let visible = true;
+  new IntersectionObserver(e => visible = e[0].isIntersecting).observe(cv);
+  function loop(t) { if (visible) draw(t); requestAnimationFrame(loop); }
+  size(); addEventListener('resize', size);
+  if (reduce) draw(0); else requestAnimationFrame(loop);
+
+  /* ---------- launch console ---------- */
+  const IGNITION = 9.0;
+  const PHASES = [
+    {t: 0,  name: 'On the pad',       text: "Golden Arrow sits on the launch rail with the other teams' rockets, waiting for the count."},
+    {t: 9,  name: 'Ignition',         text: 'The motor lights and smoke pours out from the base of the rail.'},
+    {t: 10, name: 'Clears the trees', text: 'Off the rail and above the treeline in about a second.'},
+    {t: 11, name: 'Climb',            text: 'A white smoke trail draws the path up through the blue.'},
+    {t: 19, name: 'Parachute out',    text: 'The chute opens high above the field. This is the moment we were waiting for.'},
+    {t: 28, name: 'Drifting home',    text: 'A slow, steady descent back towards the ground.'}
+  ];
+  const film = document.getElementById('film'), gate = document.getElementById('gate'),
+        hold = document.getElementById('hold'), ring = document.getElementById('ring'), count = document.getElementById('count'),
+        list = document.getElementById('phases'), fill = document.getElementById('fill'),
+        clock = document.getElementById('clock'), pName = document.getElementById('phase-name'), pText = document.getElementById('phase-text');
+  const fmt = s => { const neg = s < 0; s = Math.abs(s); const m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return `<small>T${neg ? '−' : '+'}</small>${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`; };
+  const items = PHASES.map((p, i) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<span>${p.name}</span><span>${p.t ? '0:' + String(p.t).padStart(2, '0') : '0:00'}</span>`;
+    b.setAttribute('aria-label', `${p.name}, jump to ${p.t} seconds`);
+    b.addEventListener('click', () => { if (!launched) reveal(); film.currentTime = p.t + .01; film.play().catch(() => {}); });
+    li.appendChild(b); list.appendChild(li); return li;
+  });
+  let last = -1;
+  function sync() {
+    const t = film.currentTime || 0;
+    let k = 0; PHASES.forEach((p, i) => { if (t >= p.t) k = i; });
+    // fill height: piecewise between phase rows
+    const a = items[k], b = items[k + 1];
+    const top0 = items[0].offsetTop + items[0].offsetHeight / 2;
+    let y = a.offsetTop + a.offsetHeight / 2;
+    if (b) { const f = (t - PHASES[k].t) / (PHASES[k + 1].t - PHASES[k].t); y += (b.offsetTop + b.offsetHeight / 2 - y) * Math.min(1, Math.max(0, f)); }
+    fill.style.top = top0 + 'px'; fill.style.height = Math.max(0, y - top0) + 'px';
+    clock.innerHTML = fmt(t - IGNITION);
+    if (k !== last) {
+      items.forEach((li, i) => { li.classList.toggle('done', i < k); li.classList.toggle('now', i === k); });
+      pName.textContent = PHASES[k].name; pText.textContent = PHASES[k].text; last = k;
+    }
+  }
+  film.addEventListener('timeupdate', sync); film.addEventListener('seeked', sync); film.addEventListener('loadedmetadata', sync);
+  (function tick() { if (!film.paused) sync(); requestAnimationFrame(tick); })();
+  requestAnimationFrame(sync);
+
+  let launched = false;
+  function reveal() { launched = true; gate.classList.add('gone'); film.controls = true; }
+  function launch() { reveal(); film.currentTime = 7; film.play().catch(() => {}); }
+
+  const HOLD_MS = 1800, CIRC = 540;
+  let t0 = 0, raf = 0, holding = false;
+  function step(now) {
+    const p = Math.min(1, (now - t0) / HOLD_MS);
+    ring.style.strokeDashoffset = CIRC * (1 - p);
+    count.textContent = String(Math.max(1, 3 - Math.floor(p * 3)));
+    if (p >= 1) { holding = false; hold.classList.remove('arming'); launch(); return; }
+    raf = requestAnimationFrame(step);
+  }
+  function down(e) { if (holding || launched) return; if (e) e.preventDefault(); holding = true; hold.classList.add('arming'); t0 = performance.now(); raf = requestAnimationFrame(step); }
+  function up() { if (!holding) return; holding = false; cancelAnimationFrame(raf); hold.classList.remove('arming');
+    ring.style.transition = 'stroke-dashoffset .35s ease'; ring.style.strokeDashoffset = CIRC; setTimeout(() => ring.style.transition = '', 360); }
+  hold.addEventListener('pointerdown', down);
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => hold.addEventListener(ev, up));
+  hold.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) down(e); });
+  hold.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(); });
+  hold.addEventListener('click', e => e.preventDefault());
+  hold.addEventListener('contextmenu', e => e.preventDefault());
+  document.getElementById('skip').addEventListener('click', () => { reveal(); film.currentTime = 0; film.play().catch(() => {}); });
+
+  /* ---------- reels: one plays at a time ---------- */
+  const reels = [...document.querySelectorAll('.reel')];
+  reels.forEach(fig => {
+    const btn = fig.querySelector('button'), v = fig.querySelector('video');
+    btn.addEventListener('click', () => {
+      if (v.paused) { reels.forEach(o => { if (o !== fig) { o.querySelector('video').pause(); } }); v.play().catch(() => {}); }
+      else v.pause();
+    });
+    v.addEventListener('play', () => { fig.classList.add('playing'); btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace('Play', 'Pause')); });
+    v.addEventListener('pause', () => { fig.classList.remove('playing'); btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace('Pause', 'Play')); });
+    v.addEventListener('ended', () => { v.currentTime = 0; });
+  });
+  // pause the launch film when a reel starts and vice versa
+  reels.forEach(f => f.querySelector('video').addEventListener('play', () => film.pause()));
+  film.addEventListener('play', () => reels.forEach(f => f.querySelector('video').pause()));
+})();
+</script>
+</body>
+</html>
